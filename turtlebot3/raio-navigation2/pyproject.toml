@@ -1,0 +1,15 @@
+[build-system]
+requires = ["scikit-build-core>=0.10"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "raio-navigation2"
+version = "0.1.2"
+description = "Native bindings for Navigation2 algorithms on Raio"
+requires-python = ">=3.10"
+dependencies = ["raio-py>=0.2.0"]
+readme = "README.md"
+
+[tool.scikit-build]
+wheel.packages = ["src/raio_navigation2"]
+wheel.py-api = "py3"

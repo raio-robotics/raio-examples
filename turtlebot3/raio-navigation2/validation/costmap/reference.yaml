@@ -1,0 +1,20 @@
+costmap:
+  ros__parameters:
+    global_frame: map
+    robot_base_frame: base_link
+    transform_tolerance: 1.0
+    initial_transform_timeout: 8.0
+    update_frequency: 5.0
+    publish_frequency: 5.0
+    always_send_full_costmap: true
+    track_unknown_space: true
+    footprint: "[[0.22, 0.22], [0.22, -0.22], [-0.22, -0.22], [-0.22, 0.22]]"
+    footprint_padding: 0.0
+    plugins: ["static_layer", "inflation_layer"]
+    static_layer:
+      plugin: "nav2_costmap_2d::StaticLayer"
+      map_subscribe_transient_local: true
+    inflation_layer:
+      plugin: "nav2_costmap_2d::InflationLayer"
+      inflation_radius: 0.7
+      cost_scaling_factor: 3.0
